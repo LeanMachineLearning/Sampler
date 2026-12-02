@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   build_project:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     name: Build project
     steps:
       - name: Cleanup to free disk space

@@ -1,0 +1,14 @@
+name = "FFI"
+version = "0.1.0"
+defaultTargets = ["FFI"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# The `@[extern]` declarations need native code for the interpreter to run them (`#eval`,
+# `run_cmd`, `#guard`), in this package and in those that import it.
+[[lean_lib]]
+name = "FFI"
+precompileModules = true

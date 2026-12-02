@@ -1,0 +1,30 @@
+name = "Sampler"
+defaultTargets = ["Sampler"]
+lintDriver = "batteries/runLinter"
+testDriver = "SamplerTests"
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "FFI"
+path = "FFI"
+
+[[require]]
+name = "batteries"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "Sampler"
+
+[[lean_lib]]
+name = "SamplerTests"
+globs = ["SamplerTests.+"]
+
+[[lean_exe]]
+name = "numpy-programs"
+srcDir = "scripts"
+root = "NumpyPrograms"

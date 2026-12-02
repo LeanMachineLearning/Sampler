@@ -1,8 +1,8 @@
 # Sampler
 
-Random sampling in Lean 4 that draws exactly what numpy draws. Sampler implements numpy's `PCG64`
-generator, its `SeedSequence` seeding and the samplers of `numpy.random.Generator`, so that a
-program seeded with `n` produces the same values as `numpy.random.default_rng(n)`, bit for bit.
+Random sampling in Lean 4 that draws exactly what [Numpy](https://numpy.org/) draws. Sampler implements numpy's `PCG64`
+generator, its `SeedSequence` seeding and the samplers of [`numpy.random.Generator`](https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator), so that a
+program seeded with `n` produces the same values as [`numpy.random.default_rng(n)`](https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.default_rng), bit for bit.
 It depends only on core Lean and Batteries.
 
 Available samplers:

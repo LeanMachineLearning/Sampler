@@ -1,0 +1,56 @@
+name: Build project
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build_project:
+    runs-on: ubuntu-latest
+    name: Build project
+    steps:
+      - name: Cleanup to free disk space
+        uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be # v1.3.0
+        with:
+          tool-cache: false
+          android: true # saves approximately 12 GB
+          dotnet: false
+          haskell: false
+          large-packages: false
+          docker-images: false
+          swap-storage: false
+
+      - name: Checkout project
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build, lint and test project
+        uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9 # v1.5.0
+        with:
+          build: true
+          build-args: "--wfail"
+          lint: true
+          test: true
+
+      - name: Check the root files
+        run: python3 scripts/mk_all.py --check
+
+      - name: Install numpy
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install numpy==2.3.4
+
+      - name: Check fidelity to numpy
+        run: '"$RUNNER_TEMP/venv/bin/python" scripts/check_numpy.py'
+
+      - name: Compare running time with numpy
+        run: '"$RUNNER_TEMP/venv/bin/python" scripts/bench_numpy.py --max-ratio 3'

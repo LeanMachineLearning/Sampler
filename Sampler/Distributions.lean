@@ -35,10 +35,6 @@ The draws taken straight from the generator, `randUInt64`, `randUInt32` and `ran
 
 ## Implementation notes
 
-`uniform`, `normal` and the wedge test of the ziggurat compute `a * b + c` with `Float.fma`, as
-numpy does when the C compiler contracts the expression into a fused multiply-add, which clang does
-on arm64. A numpy built without that contraction rounds twice and may differ in the last bit.
-
 The samplers that check their parameters throw an `IO.userError` with numpy's message, so they
 run in `RandPCG IO`; the others run in `RandPCG m` for any monad `m`.
 
@@ -118,7 +114,7 @@ numpy's `Generator.integers`. -/
   let range := high - low
   if !range.isFinite then throw <| IO.userError "high - low range exceeds valid bounds"
   if signBitSet range then throw <| IO.userError "high - low < 0"
-  return Float.fma (← random) range low
+  return (← random) * range + low
 
 /-- Sample the tail of the standard normal beyond `Ziggurat.norR`, as the `idx == 0` branch of
 numpy's `random_standard_normal`: draw from an exponential tail until the pair of draws falls under
@@ -158,7 +154,7 @@ tail is the exponential's own, memoryless, so one draw beyond `Ziggurat.expR` su
 `Generator.normal`. Throws when `scale` is negative, `-0.0` included. -/
 @[inline] def normal (loc : Float := 0) (scale : Float := 1) : RandPCG IO Float := do
   if signBitSet scale then throw <| IO.userError "scale < 0"
-  return Float.fma scale (← standardNormal) loc
+  return scale * (← standardNormal) + loc
 
 /-- Sample from the normal distribution of mean `loc` and variance `var`, i.e.
 `normal loc (Float.sqrt var)`. Throws when `var` is negative, `-0.0` included. -/

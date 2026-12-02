@@ -57,7 +57,7 @@ how its bits are laid out and `w` scaling the integer to an abscissa. -/
 the fraction `u` of the way from `f[idx]` to `f[idx - 1]`, and `fx` is the density at its
 abscissa. -/
 @[inline] def zigguratWedge (f : Array Float) (idx : Nat) (u fx : Float) : Bool :=
-  Float.fma (f[idx - 1]! - f[idx]!) u f[idx]! < fx
+  (f[idx - 1]! - f[idx]!) * u + f[idx]! < fx
 
 /-- The rare branches of `ziggurat`, reached by about 1% of the draws: the strip either is the base
 one, whose unbounded part `tail` samples from the integer drawn, or sticks out of the curve, and

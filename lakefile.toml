@@ -22,7 +22,6 @@ name = "Sampler"
 
 [[lean_lib]]
 name = "SamplerTests"
-globs = ["SamplerTests.+"]
 
 [[lean_exe]]
 name = "numpy-programs"

@@ -62,7 +62,7 @@ def main():
     for name, ns in [("Lean", lean_ns), ("numpy, Python loop", loop_ns),
                      ("numpy, vectorized", vec_ns)]:
         print(f"  {name:<20} {ns / 1e6:>9.1f} ms {ns / args.steps:>9.1f} ns/step "
-              f"{ns / lean_ns:>7.2f} × Lean")
+              f"{ns / vec_ns:>7.2f} × vectorized numpy")
     same = "the same result" if lean_result == loop_result else "a DIFFERENT result"
     print(f"The Python loop computes {same} as Lean.")
     if args.max_ratio is not None and lean_ns > args.max_ratio * vec_ns:

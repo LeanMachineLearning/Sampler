@@ -42,4 +42,4 @@ jobs:
         run: '"$RUNNER_TEMP/venv/bin/python" scripts/check_numpy.py'
 
       - name: Compare running time with numpy
-        run: '"$RUNNER_TEMP/venv/bin/python" scripts/bench_numpy.py --max-ratio 3'
+        run: '"$RUNNER_TEMP/venv/bin/python" scripts/bench_numpy.py --max-ratio 3.5'

@@ -3,14 +3,12 @@ Copyright (c) 2026 Gaëtan Serré. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Gaëtan Serré
 -/
-module
-
-meta import Sampler.Distributions
+import Sampler
 
 /-!
 # Tests against numpy
 
-Each expected value is what numpy 2.3.4 draws from `numpy.random.default_rng(0)`, the floats being
+Each expected value is what numpy 2.5.5 draws from `numpy.random.default_rng(0)`, the floats being
 compared through their bits, or the message of the error it raises.
 -/
 

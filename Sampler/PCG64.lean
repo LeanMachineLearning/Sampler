@@ -41,7 +41,7 @@ native machine arithmetic.
   Random Number Generation*, 2014. <https://www.pcg-random.org/paper.html>
 * The reference implementation: <https://github.com/imneme/pcg-c>
 * numpy's vendored copy, in
-  <https://github.com/numpy/numpy/blob/v2.3.4/numpy/random/src/pcg64/pcg64.h>
+  <https://github.com/numpy/numpy/blob/v2.5.5/numpy/random/src/pcg64/pcg64.h>
 -/
 
 @[expose] public section

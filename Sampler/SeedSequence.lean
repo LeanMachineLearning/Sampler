@@ -23,7 +23,7 @@ words are drawn from the pool through a second hash.
 ## References
 
 * numpy's implementation, in
-  <https://github.com/numpy/numpy/blob/v2.3.4/numpy/random/bit_generator.pyx>
+  <https://github.com/numpy/numpy/blob/v2.5.5/numpy/random/bit_generator.pyx>
 * The design it follows: M. E. O'Neill, *Developing a seed_seq Alternative*, 2015.
   <https://www.pcg-random.org/posts/developing-a-seed_seq-alternative.html>
 -/

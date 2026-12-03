@@ -36,7 +36,7 @@ state and its result, which costs several times the draw itself.
 * G. Marsaglia and W. W. Tsang, *The Ziggurat Method for Generating Random Variables*, Journal of
   Statistical Software 5 (8), 2000. <https://doi.org/10.18637/jss.v005.i08>
 * numpy's samplers, in
-  <https://github.com/numpy/numpy/blob/v2.3.4/numpy/random/src/distributions/distributions.c>
+  <https://github.com/numpy/numpy/blob/v2.5.5/numpy/random/src/distributions/distributions.c>
 -/
 
 @[expose] public section
@@ -57,7 +57,7 @@ how its bits are laid out and `w` scaling the integer to an abscissa. -/
 the fraction `u` of the way from `f[idx]` to `f[idx - 1]`, and `fx` is the density at its
 abscissa. -/
 @[inline] def zigguratWedge (f : Array Float) (idx : Nat) (u fx : Float) : Bool :=
-  (f[idx - 1]! - f[idx]!) * u + f[idx]! < fx
+  Float.fma (f[idx - 1]! - f[idx]!) u f[idx]! < fx
 
 /-- The rare branches of `ziggurat`, reached by about 1% of the draws: the strip either is the base
 one, whose unbounded part `tail` samples from the integer drawn, or sticks out of the curve, and

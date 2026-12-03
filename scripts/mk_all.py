@@ -1,5 +1,5 @@
-"""Write the root files `Sampler.lean` and `SamplerTests.lean`, which import every module of their
-library.
+"""Write the root files `Sampler.lean` and `SamplerTests.lean`, which import every file of their
+library. `Sampler` is made of modules, `SamplerTests` of plain files.
 
 Usage: python3 scripts/mk_all.py [--check]
 
@@ -11,15 +11,18 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LIBRARIES = ["Sampler", "SamplerTests"]
-HEADER = "module  -- shake: keep-all --deprecated_module: ignore\n"
+MODULE_HEADER = "module  -- shake: keep-all --deprecated_module: ignore\n\n"
+# Each library, with whether its files are modules.
+LIBRARIES = {"Sampler": True, "SamplerTests": False}
 
 
-def root_file(lib):
+def root_file(lib, modules):
     """The content of the root file of `lib`."""
     mods = sorted(".".join(p.relative_to(ROOT).with_suffix("").parts)
                   for p in (ROOT / lib).rglob("*.lean"))
-    return HEADER + "\n" + "".join(f"public import {m}\n" for m in mods)
+    if modules:
+        return MODULE_HEADER + "".join(f"public import {m}\n" for m in mods)
+    return "".join(f"import {m}\n" for m in mods)
 
 
 def main():
@@ -27,9 +30,9 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     ok = True
-    for lib in LIBRARIES:
+    for lib, modules in LIBRARIES.items():
         path = ROOT / f"{lib}.lean"
-        content = root_file(lib)
+        content = root_file(lib, modules)
         if path.read_text() == content:
             continue
         if args.check:

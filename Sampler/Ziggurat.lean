@@ -10,7 +10,7 @@ module
 
 This file holds the double-precision tables that numpy's `random_standard_normal` and
 `random_standard_exponential` read, copied verbatim from
-`numpy/random/src/distributions/ziggurat_constants.h` in numpy 2.3.4. Lean parses each of these
+`numpy/random/src/distributions/ziggurat_constants.h` in numpy 2.5.5. Lean parses each of these
 literals to the same `Float` the C compiler produces, so the tables are the same numbers numpy
 uses.
 

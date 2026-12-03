@@ -47,7 +47,7 @@ run in `RandPCG IO`; the others run in `RandPCG m` for any monad `m`.
 * D. Lemire, *Fast Random Integer Generation in an Interval*, ACM Transactions on Modeling and
   Computer Simulation 29 (1), 2019. <https://arxiv.org/abs/1805.10941>
 * numpy's samplers, in
-  <https://github.com/numpy/numpy/blob/v2.3.4/numpy/random/src/distributions/distributions.c>
+  <https://github.com/numpy/numpy/blob/v2.5.5/numpy/random/src/distributions/distributions.c>
 -/
 
 @[expose] public section

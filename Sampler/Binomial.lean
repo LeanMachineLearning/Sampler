@@ -5,6 +5,7 @@ Authors: Gaëtan Serré
 -/
 module
 
+public import FFI.Float
 public import Sampler.PCG64
 
 /-!
@@ -25,7 +26,7 @@ the count when `p > 1 / 2`.
 * V. Kachitvichyanukul and B. W. Schmeiser, *Binomial random variate generation*, Communications
   of the ACM 31 (1988), 216-222.
 * numpy's samplers, in
-  <https://github.com/numpy/numpy/blob/v2.3.4/numpy/random/src/distributions/distributions.c>
+  <https://github.com/numpy/numpy/blob/v2.5.5/numpy/random/src/distributions/distributions.c>
 -/
 
 @[expose] public section
@@ -54,7 +55,7 @@ structure Inversion where
   let q := 1.0 - p
   let np := n * p
   let b := np + 10.0 * Float.sqrt (np * q + 1)
-  { n, p, q, qn := Float.exp (n * Float.log q), bound := if n < b then n else b }
+  { n, p, q, qn := Float.exp (n * Float.log1p (-p)), bound := if n < b then n else b }
 
 /-- Walk up the cumulative distribution from `x`, whose probability is `px`, until it passes `u`,
 as the loop of `random_binomial_inversion`. Returns `-1` when the walk runs past `bound`, where
@@ -128,11 +129,10 @@ the smaller of `p` and `1 - p`. -/
     nrq := n * r * q }
 
 /-- The correction term $\frac{1}{12u} - \frac{1}{360u^3} + \frac{1}{1260u^5} - \cdots$ of
-Stirling's series, in the nested form of step 52 of `random_binomial_btpe`. The leading `13680` is
-numpy's, where the series has `166320 / 12 = 13860`; it is kept so that the draws match numpy's. -/
+Stirling's series, in the nested form of step 52 of `random_binomial_btpe`. -/
 @[inline] def btpeStirling (u : Float) : Float :=
   let u2 := u * u
-  (13680.0 - (462.0 - (132.0 - (99.0 - 140.0 / u2) / u2) / u2) / u2) / u / 166320.0
+  (13860.0 - (462.0 - (132.0 - (99.0 - 140.0 / u2) / u2) / u2) / u2) / u / 166320.0
 
 /-- `f` times the ratios `a / j - s` for `j` from `i` up to `y`, multiplied in one at a time as
 step 50 of `random_binomial_btpe` does. -/
@@ -166,7 +166,7 @@ def BTPE.accept (b : BTPE) (y v : Float) : Bool := Id.run do
   let w := b.n - y + 1
   return !(a > b.xm * Float.log (f1 / x1) + (b.n - b.mode + 0.5) * Float.log (z / w) +
     (y - b.mode) * Float.log (w * b.r / (x1 * b.q)) +
-    btpeStirling f1 + btpeStirling z + btpeStirling x1 + btpeStirling w)
+    btpeStirling f1 + btpeStirling z - btpeStirling x1 - btpeStirling w)
 
 /-- Draw a candidate from the triangle, the parallelogram or one of the two exponential tails, and
 start over until one is accepted, as steps 10 to 60 of `random_binomial_btpe`. -/

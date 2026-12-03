@@ -5,10 +5,9 @@ generator, its `SeedSequence` seeding and the samplers of [`numpy.random.Generat
 program seeded with `n` produces the same values as [`numpy.random.default_rng(n)`](https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.default_rng), bit for bit.
 It depends only on core Lean and Batteries.
 
-Bit-for-bit equality holds against numpy builds that compute `a * b + c` with a single rounding, as
-C's `fma` does, which the macOS arm64 builds do. The CI runs on macOS, where all the checks against
-numpy pass. The Linux builds, on x86-64 and on arm64, round twice, and `uniform` or `normal` with
-`loc ≠ 0` and `scale ≠ 1` may then differ in the last bits.
+Sampler follows numpy 2.5.5. Other versions of numpy may draw differently: 2.4 and 2.5 changed
+`binomial`, for instance. It also needs a numpy build that fuses `a * b + c` as C's `fma` does,
+such as the macOS arm64 builds, on which the CI runs. The numpy build on x86-64 architecture or using the `gcc` may not use `fma` and thus draw differently.
 
 Available samplers:
 - `random`
@@ -64,7 +63,14 @@ rng = numpy.random.default_rng(42)
 
 ## Checks against numpy
 
+The scripts need numpy 2.5.5.
+
 ```bash
 python3 scripts/check_numpy.py   # same draws as numpy on three programs
 python3 scripts/bench_numpy.py   # running time against numpy
 ```
+
+## Statistical tests
+
+`lake test` also runs goodness-of-fit tests that do not rely on numpy: `uniform` must pass the
+Anderson–Darling test at level 1% on 100000 draws.

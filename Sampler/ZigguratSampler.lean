@@ -36,7 +36,7 @@ state and its result, which costs several times the draw itself.
 * G. Marsaglia and W. W. Tsang, *The Ziggurat Method for Generating Random Variables*, Journal of
   Statistical Software 5 (8), 2000. <https://doi.org/10.18637/jss.v005.i08>
 * numpy's samplers, in
-  <https://github.com/numpy/numpy/blob/v2.3.4/numpy/random/src/distributions/distributions.c>
+  <https://github.com/numpy/numpy/blob/v2.5.5/numpy/random/src/distributions/distributions.c>
 -/
 
 @[expose] public section

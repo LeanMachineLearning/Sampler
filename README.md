@@ -5,9 +5,7 @@ generator, its `SeedSequence` seeding and the samplers of [`numpy.random.Generat
 program seeded with `n` produces the same values as [`numpy.random.default_rng(n)`](https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.default_rng), bit for bit.
 It depends only on core Lean and Batteries.
 
-Sampler follows numpy 2.5.5. Other versions of numpy may draw differently: 2.4 and 2.5 changed
-`binomial`, for instance. It also needs a numpy build that fuses `a * b + c` as C's `fma` does,
-such as the macOS arm64 builds, on which the CI runs. The numpy build on x86-64 architecture or using the `gcc` may not use `fma` and thus draw differently.
+Sampler follows numpy 2.5.5. Other versions of numpy may draw differently. It also needs a numpy build that fuses `a * b + c` as C's `fma` does, such as the macOS arm64 builds, on which the CI runs. Builds for x86-64, or compiled with `gcc`, may not fuse it and then draw differently.
 
 Available samplers:
 - `random`

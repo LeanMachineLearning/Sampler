@@ -172,8 +172,8 @@ tail is the exponential's own, memoryless, so one draw beyond `Ziggurat.expR` su
   if signBitSet scale then throw <| IO.userError "scale < 0"
   return scale * (← standardExponential)
 
-/-- Sample the number of successes in `n` independent trials of probability `p`, as numpy's
-`Generator.binomial`. Throws unless `0 ≤ p ≤ 1`. -/
+/-- Sample the number of successes in `n` independent trials of probability `0 ≤ p ≤ 1`, as numpy's
+`Generator.binomial`.-/
 def binomial (n : Nat) (p : Float) : RandPCG IO Nat := do
   if p < 0.0 || 1.0 < p || p.isNaN then
     throw <| IO.userError s!"expected 0 ≤ p ≤ 1, got {p}"
@@ -185,7 +185,8 @@ def binomial (n : Nat) (p : Float) : RandPCG IO Nat := do
   if r * nf ≤ 30.0 then return count (← (Inversion.setup nf r).draw)
   else return count (← (BTPE.setup nf r).draw)
 
-/-- Sample `1` with probability `p` and `0` otherwise, as numpy's `Generator.binomial(1, p)`. -/
+/-- Sample `1` with probability `0 ≤ p ≤ 1` and `0` otherwise,
+as numpy's `Generator.binomial(1, p)`. -/
 @[inline] def bernoulli (p : Float) : RandPCG IO Nat := binomial 1 p
 
 end Sampler

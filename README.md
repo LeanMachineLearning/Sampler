@@ -5,10 +5,10 @@ generator, its `SeedSequence` seeding and the samplers of [`numpy.random.Generat
 program seeded with `n` produces the same values as [`numpy.random.default_rng(n)`](https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.default_rng), bit for bit.
 It depends only on core Lean and Batteries.
 
-Bit-for-bit equality holds against numpy builds that compute `a * b + c` with two roundings, as the
-Linux builds do, on x86-64 and on arm64. The macOS arm64 builds fuse it into a single rounding, as
-C's `fma` does, and `uniform` or `normal` with `loc ≠ 0` and `scale ≠ 1` may then differ in the last
-bits.
+Bit-for-bit equality holds against numpy builds that compute `a * b + c` with a single rounding, as
+C's `fma` does, which the macOS arm64 builds do. The CI runs on macOS, where all the checks against
+numpy pass. The Linux builds, on x86-64 and on arm64, round twice, and `uniform` or `normal` with
+`loc ≠ 0` and `scale ≠ 1` may then differ in the last bits.
 
 Available samplers:
 - `random`

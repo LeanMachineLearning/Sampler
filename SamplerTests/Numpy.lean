@@ -27,7 +27,7 @@ open Sampler
 /-- info: [850, 636, 511] -/
 #guard_msgs in
 #eval RandPCG.runWith 0 do
-  return [← randInt 1000, ← randInt 1000, ← randInt 1000]
+  return [← uniformInt 1000, ← uniformInt 1000, ← uniformInt 1000]
 
 /-- info: [320, 301, 305] -/
 #guard_msgs in
@@ -52,12 +52,12 @@ open Sampler
 /-- info: [3, 1, 0] -/
 #guard_msgs in
 #eval RandPCG.runWith 0 do
-  return [← randBoundedInt (-5) 5, ← randBoundedInt (-5) 5, ← randBoundedInt (-5) 5]
+  return [← uniformBoundedInt (-5) 5, ← uniformBoundedInt (-5) 5, ← uniformBoundedInt (-5) 5]
 
 /-- info: [9, 7, 5] -/
 #guard_msgs in
 #eval RandPCG.runWith 0 do
-  return [← randInt 10 true, ← randInt 10 true, ← randInt 10 true]
+  return [← uniformInt 10 true, ← uniformInt 10 true, ← uniformInt 10 true]
 
 /-- info: [4615988949053893180, 4613508535442752620, 4611962810948084558] -/
 #guard_msgs in

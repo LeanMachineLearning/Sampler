@@ -24,9 +24,9 @@ open Sampler
 /-- `n` rounds of `randInt 1000`, `randBoundedInt (-5) 5 true` and `randInt (2 ^ 40)`. -/
 def integers (n : Nat) : RandPCG IO Unit := do
   for _ in [:n] do
-    IO.println (← randInt 1000)
-    IO.println (← randBoundedInt (-5) 5 true)
-    IO.println (← randInt (2 ^ 40))
+    IO.println (← uniformInt 1000)
+    IO.println (← uniformBoundedInt (-5) 5 true)
+    IO.println (← uniformInt (2 ^ 40))
 
 /-- `n` rounds of `random`, `uniform (-3) 7`, `normal 1 2` and `exponential 0.5`. -/
 def floats (n : Nat) : RandPCG IO Unit := do

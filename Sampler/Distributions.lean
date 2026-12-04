@@ -95,7 +95,7 @@ rejection, where `bound` is called `rng`. -/
 
 /-- Sample an integer uniformly in `[low, high)`, or in `[low, high]` when `endpoint` is set, as
 numpy's `Generator.integers`. -/
-@[inline] def randBoundedInt (low high : Int) (endpoint : Bool := false) : RandPCG IO Int := do
+@[inline] def uniformBoundedInt (low high : Int) (endpoint : Bool := false) : RandPCG IO Int := do
   let high := if endpoint then high else high - 1
   if low < Int64.minValue.toInt then throw <| IO.userError "low is out of bounds for int64"
   if high > Int64.maxValue.toInt then throw <| IO.userError "high is out of bounds for int64"
@@ -105,8 +105,8 @@ numpy's `Generator.integers`. -/
 
 /-- Sample an integer uniformly in `[0, high)`, or in `[0, high]` when `endpoint` is set, as
 numpy's `Generator.integers`. -/
-@[inline] def randInt (high : Int) (endpoint : Bool := false) : RandPCG IO Int :=
-  randBoundedInt 0 high endpoint
+@[inline] def uniformInt (high : Int) (endpoint : Bool := false) : RandPCG IO Int :=
+  uniformBoundedInt 0 high endpoint
 
 /-- Whether `x` has its sign bit set without being NaN, numpy's test for a negative parameter. -/
 @[inline] def signBitSet (x : Float) : Bool :=

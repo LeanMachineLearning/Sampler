@@ -39,8 +39,7 @@ abbrev VariatesT : (Type u → Type v) → Type u → Type (max u v) := StateT (
 /-- Execute `VariatesT m α` using a generator seeded with `seed` as RNG. `m` lives in `Type`, as for
 `IO.runVariates`. -/
 def VariatesT.runWith {m : Type → Type} {α : Type} [Functor m] (seed : Nat) (cmd : VariatesT m α) :
-    m α :=
-  cmd.run' (ULift.up (PCG64.seed seed))
+    m α := cmd.run' (ULift.up (PCG64.seed seed))
 
 variable {m : Type → Type} [Monad m]
 

@@ -6,32 +6,32 @@ Authors: Gaëtan Serré
 module
 
 public import FFI.Float
-public import Sampler.PCG64
+public import Variates.Basic
 
 /-!
 # Binomial sampling by inversion and BTPE
 
-This file implements the two samplers behind numpy's `Generator.binomial`: the inversion of the
+This file implements the two samplers behind NumPy's `Generator.binomial`: the inversion of the
 cumulative distribution when `n * p ≤ 30`, and the BTPE algorithm of Kachitvichyanukul and
-Schmeiser beyond. `Sampler.binomial`, in `Sampler.Distributions`, chooses between them and mirrors
+Schmeiser beyond. `Variates.binomial`, in `Variates.Distributions`, chooses between them and mirrors
 the count when `p > 1 / 2`.
 
 ## Main definitions
 
-* `Inversion`, `Inversion.setup`, `Inversion.draw`: numpy's `random_binomial_inversion`
-* `BTPE`, `BTPE.setup`, `BTPE.accept`, `BTPE.draw`: numpy's `random_binomial_btpe`
+* `Inversion`, `Inversion.setup`, `Inversion.draw`: NumPy's `random_binomial_inversion`
+* `BTPE`, `BTPE.setup`, `BTPE.accept`, `BTPE.draw`: NumPy's `random_binomial_btpe`
 
 ## References
 
 * V. Kachitvichyanukul and B. W. Schmeiser, *Binomial random variate generation*, Communications
   of the ACM 31 (1988), 216-222.
-* numpy's samplers, in
+* NumPy's samplers, in
   <https://github.com/numpy/numpy/blob/v2.5.5/numpy/random/src/distributions/distributions.c>
 -/
 
 @[expose] public section
 
-namespace Sampler
+namespace Variates
 
 variable {m : Type → Type} [Monad m]
 
@@ -59,7 +59,7 @@ structure Inversion where
 
 /-- Walk up the cumulative distribution from `x`, whose probability is `px`, until it passes `u`,
 as the loop of `random_binomial_inversion`. Returns `-1` when the walk runs past `bound`, where
-numpy starts the draw over. -/
+NumPy starts the draw over. -/
 partial def Inversion.walk (s : Inversion) (x px u : Float) : Float :=
   if u > px then
     let x := x + 1
@@ -67,8 +67,8 @@ partial def Inversion.walk (s : Inversion) (x px u : Float) : Float :=
     else s.walk x (((s.n - x + 1) * s.p * px) / (x * s.q)) (u - px)
   else x
 
-/-- Sample by inverting the cumulative distribution, as numpy's `random_binomial_inversion`. -/
-partial def Inversion.draw (s : Inversion) : RandPCG m Float := do
+/-- Sample by inverting the cumulative distribution, as NumPy's `random_binomial_inversion`. -/
+partial def Inversion.draw (s : Inversion) : VariatesT m Float := do
   let x := s.walk 0 s.qn (← random)
   if x < 0 then s.draw else return x
 
@@ -140,7 +140,7 @@ partial def btpeUp (a s f i y : Float) : Float :=
   if i ≤ y then btpeUp a s (f * (a / i - s)) (i + 1) y else f
 
 /-- `f` divided by the ratios `a / j - s` for `j` from `i` up to `mode`, one at a time: dividing
-the running value and dividing by the product do not round alike, and numpy does the first. -/
+the running value and dividing by the product do not round alike, and NumPy does the first. -/
 partial def btpeDown (a s f i mode : Float) : Float :=
   if i ≤ mode then btpeDown a s (f / (a / i - s)) (i + 1) mode else f
 
@@ -170,7 +170,7 @@ def BTPE.accept (b : BTPE) (y v : Float) : Bool := Id.run do
 
 /-- Draw a candidate from the triangle, the parallelogram or one of the two exponential tails, and
 start over until one is accepted, as steps 10 to 60 of `random_binomial_btpe`. -/
-partial def BTPE.draw (b : BTPE) : RandPCG m Float := do
+partial def BTPE.draw (b : BTPE) : VariatesT m Float := do
   let u := (← random) * b.p4
   let v ← random
   if u ≤ b.p1 then
@@ -196,4 +196,4 @@ partial def BTPE.draw (b : BTPE) : RandPCG m Float := do
       let v := v * (u - b.p3) * b.lamr
       if b.accept y v then return y else b.draw
 
-end Sampler
+end Variates

@@ -1,7 +1,7 @@
-name = "Sampler"
-defaultTargets = ["Sampler"]
+name = "Variates"
+defaultTargets = ["Variates"]
 lintDriver = "batteries/runLinter"
-testDriver = "SamplerTests"
+testDriver = "VariatesTests"
 
 [leanOptions]
 pp.unicode.fun = true
@@ -17,11 +17,16 @@ name = "batteries"
 scope = "leanprover-community"
 rev = "v4.37.0-rc1"
 
-[[lean_lib]]
-name = "Sampler"
+[[require]]
+name = "pcg64"
+git = "https://github.com/LeanMachineLearning/PCG64"
+rev = "main"
 
 [[lean_lib]]
-name = "SamplerTests"
+name = "Variates"
+
+[[lean_lib]]
+name = "VariatesTests"
 
 [[lean_exe]]
 name = "numpy-programs"

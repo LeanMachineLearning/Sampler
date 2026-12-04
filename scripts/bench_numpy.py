@@ -1,12 +1,12 @@
-"""Compare the running time of the reference program in Lean and with numpy.
+"""Compare the running time of the reference program in Lean and with NumPy.
 
 Usage: python3 scripts/bench_numpy.py [--steps N] [--repeat R] [--seed S] [--max-ratio X]
 
 The reference program sums `k * x + e * u` over `N` steps, with `k`, `x`, `e` and `u` drawn from
 `binomial(20, 0.3)`, the standard normal, `exponential(2)` and `uniform(0, 1)`. It runs in Lean,
-with numpy in a Python loop, which draws the same values as Lean, and with numpy vectorized. Each
+with NumPy in a Python loop, which draws the same values as Lean, and with NumPy vectorized. Each
 time is the best of `R` runs and leaves out the start of the process. With `--max-ratio X`, exits
-with status 1 when Lean takes more than `X` times as long as vectorized numpy.
+with status 1 when Lean takes more than `X` times as long as vectorized NumPy.
 """
 
 import argparse
@@ -58,15 +58,15 @@ def main():
     vec_ns, _ = best_of(
         args.repeat, lambda: run_numpy(numpy_programs.reference_vectorized, args.seed, args.steps))
     print(f"reference program, {args.steps} steps, seed {args.seed}, best of {args.repeat} "
-          f"(numpy {np.__version__}, {platform.machine()})")
-    for name, ns in [("Lean", lean_ns), ("numpy, Python loop", loop_ns),
-                     ("numpy, vectorized", vec_ns)]:
+          f"(NumPy {np.__version__}, {platform.machine()})")
+    for name, ns in [("Lean", lean_ns), ("NumPy, Python loop", loop_ns),
+                     ("NumPy, vectorized", vec_ns)]:
         print(f"  {name:<20} {ns / 1e6:>9.1f} ms {ns / args.steps:>9.1f} ns/step "
-              f"{ns / vec_ns:>7.2f} × vectorized numpy")
+              f"{ns / vec_ns:>7.2f} × vectorized NumPy")
     same = "the same result" if lean_result == loop_result else "a DIFFERENT result"
     print(f"The Python loop computes {same} as Lean.")
     if args.max_ratio is not None and lean_ns > args.max_ratio * vec_ns:
-        sys.exit(f"error: Lean takes {lean_ns / vec_ns:.2f} times as long as vectorized numpy, "
+        sys.exit(f"error: Lean takes {lean_ns / vec_ns:.2f} times as long as vectorized NumPy, "
                  f"more than {args.max_ratio}")
 
 

@@ -5,18 +5,18 @@ Authors: Gaëtan Serré
 -/
 module
 
-public import Sampler.PCG64
+public import Variates.Basic
 
 /-!
 # The ziggurat sampler
 
-This file implements the ziggurat method of Marsaglia and Tsang in the form that numpy's
+This file implements the ziggurat method of Marsaglia and Tsang in the form that NumPy's
 `random_standard_normal` and `random_standard_exponential` share. The density is covered by 256
 strips of equal area; a draw picks a strip and a point in it, and is accepted at once when the
 point falls in the strip's rectangular part, which is where about 99% of the draws end.
 
-The tables the two samplers read live in `Sampler.Ziggurat`, and the samplers themselves in
-`Sampler.Distributions`; this file holds only the shape they share, which is generic in the tables
+The tables the two samplers read live in `Variates.Ziggurat`, and the samplers themselves in
+`Variates.Distributions`; this file holds only the shape they share, which is generic in the tables
 `k`, `w` and `f` and in the three functions that say how a 64-bit output is cut up, what the
 density is, and how the base strip's tail is sampled.
 
@@ -35,13 +35,13 @@ state and its result, which costs several times the draw itself.
 
 * G. Marsaglia and W. W. Tsang, *The Ziggurat Method for Generating Random Variables*, Journal of
   Statistical Software 5 (8), 2000. <https://doi.org/10.18637/jss.v005.i08>
-* numpy's samplers, in
+* NumPy's samplers, in
   <https://github.com/numpy/numpy/blob/v2.5.5/numpy/random/src/distributions/distributions.c>
 -/
 
 @[expose] public section
 
-namespace Sampler
+namespace Variates
 
 variable {m : Type → Type} [Monad m]
 
@@ -65,12 +65,12 @@ then the point is tested against `density` and the whole draw is started over on
 
 `idx`, `ri` and `x` are the strip, the integer and the abscissa `ziggurat` has already drawn and
 found not to land in the rectangular part of its strip. Each redraw retries the fast path here
-rather than returning to `ziggurat`, so the two together run exactly the loop of numpy's samplers.
+rather than returning to `ziggurat`, so the two together run exactly the loop of NumPy's samplers.
 -/
 @[specialize] partial def zigguratSlow (k : Array UInt64) (w f : Array Float)
     (split : UInt64 → Nat × UInt64 × Bool) (density : Float → Float)
-    (tail : UInt64 → RandPCG m Float) (idx : Nat) (ri : UInt64) (x : Float) :
-    RandPCG m Float := do
+    (tail : UInt64 → VariatesT m Float) (idx : Nat) (ri : UInt64) (x : Float) :
+    VariatesT m Float := do
   if idx == 0 then tail ri
   else if zigguratWedge f idx (← random) (density x) then return x
   else
@@ -84,9 +84,9 @@ samples the base strip's tail. Only the fast path is here; `zigguratSlow` takes 
 draws that miss it. -/
 @[inline] def ziggurat (k : Array UInt64) (w f : Array Float)
     (split : UInt64 → Nat × UInt64 × Bool) (density : Float → Float)
-    (tail : UInt64 → RandPCG m Float) : RandPCG m Float := do
+    (tail : UInt64 → VariatesT m Float) : VariatesT m Float := do
   let (idx, ri, x) := zigguratCandidate w split (← randUInt64)
   if ri < k[idx]! then return x
   else zigguratSlow k w f split density tail idx ri x
 
-end Sampler
+end Variates

@@ -21,7 +21,7 @@ import Sampler
 
 open Sampler
 
-/-- `n` rounds of `randInt 1000`, `randBoundedInt (-5) 5 true` and `randInt (2 ^ 40)`. -/
+/-- `n` rounds of `uniformInt 1000`, `uniformBoundedInt (-5) 5 true` and `uniformInt (2 ^ 40)`. -/
 def integers (n : Nat) : RandPCG IO Unit := do
   for _ in [:n] do
     IO.println (← uniformInt 1000)

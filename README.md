@@ -9,7 +9,8 @@ Sampler follows numpy 2.5.5. Other versions of numpy may draw differently. It al
 
 Available samplers:
 - `random`
-- `randInt` / `randBoundedInt`
+- `uniformInt` / `uniformBoundedInt`
+- `uniformNat` / `uniformBoundedNat`
 - `uniform`
 - `normal` / `standardNormal`
 - `exponential` / `standardExponential`
@@ -42,7 +43,7 @@ open Sampler
 def prog : RandPCG IO (List Float × Nat × Int) := do
   let xs := [← normal 0 1, ← normal 0 1, ← normal 0 1]
   let k ← binomial 10 0.3
-  let i ← randInt 6
+  let i ← uniformInt 6
   return (xs, k, i)
 
 def main : IO Unit := do

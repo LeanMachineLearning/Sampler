@@ -24,8 +24,9 @@ The draws taken straight from the generator, `randUInt64`, `randUInt32` and `ran
 
 ## Main definitions
 
-* `randBoundedInt` / `randInt`: sample an integer in `[low, high)` or `[low, high]`, `low` being
-  `0` for `randInt`, as numpy's `Generator.integers`
+* `uniformBoundedInt` / `uniformInt`: sample an integer in `[low, high)` or `[low, high]`, `low`
+  being `0` for `uniformInt`, as numpy's `Generator.integers`
+* `uniformBoundedNat` / `uniformNat`: the same on `Nat`
 * `uniform`: sample a `Float` in `[low, high)`, as numpy's `Generator.uniform`
 * `standardNormal` / `normal` / `normalOfVariance`: sample a normal deviate, as numpy's
   `Generator.normal`; `normalOfVariance` takes the variance instead of the standard deviation
@@ -107,6 +108,15 @@ numpy's `Generator.integers`. -/
 numpy's `Generator.integers`. -/
 @[inline] def uniformInt (high : Int) (endpoint : Bool := false) : RandPCG IO Int :=
   uniformBoundedInt 0 high endpoint
+
+/-- Sample an integer uniformly in `[low, high)`, or in `[low, high]` when `endpoint` is set. -/
+@[inline] def uniformBoundedNat (low high : Nat) (endpoint : Bool := false) : RandPCG IO Nat := do
+  let res ← uniformBoundedInt low high endpoint
+  return res.toNat
+
+/-- Sample an integer uniformly in `[0, high)`, or in `[0, high]` when `endpoint` is set. -/
+@[inline] def uniformNat (high : Nat) (endpoint : Bool := false) : RandPCG IO Nat :=
+  uniformBoundedNat 0 high endpoint
 
 /-- Whether `x` has its sign bit set without being NaN, numpy's test for a negative parameter. -/
 @[inline] def signBitSet (x : Float) : Bool :=

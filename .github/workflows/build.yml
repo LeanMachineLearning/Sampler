@@ -33,13 +33,13 @@ jobs:
       - name: Check the root files
         run: python3 scripts/mk_all.py --check
 
-      - name: Install numpy
+      - name: Install NumPy
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install numpy==2.5.5
 
-      - name: Check fidelity to numpy
+      - name: Check fidelity to NumPy
         run: '"$RUNNER_TEMP/venv/bin/python" scripts/check_numpy.py'
 
-      - name: Compare running time with numpy
+      - name: Compare running time with NumPy
         run: '"$RUNNER_TEMP/venv/bin/python" scripts/bench_numpy.py --max-ratio 3.5'

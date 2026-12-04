@@ -1,8 +1,8 @@
-"""Check that the programs of `NumpyPrograms.lean` draw exactly what numpy draws.
+"""Check that the programs of `NumpyPrograms.lean` draw exactly what NumPy draws.
 
 Usage: python3 scripts/check_numpy.py [--rounds N] [--seeds S ...]
 
-Builds the `numpy-programs` executable, runs each program in Lean and with numpy for each seed, and
+Builds the `numpy-programs` executable, runs each program in Lean and with NumPy for each seed, and
 compares the outputs line by line. Exits with status 1 if any output differs.
 """
 
@@ -41,7 +41,7 @@ def main():
     parser.add_argument("--rounds", type=int, default=10000)
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2026])
     args = parser.parse_args()
-    print(f"numpy {np.__version__}, {platform.machine()}")
+    print(f"NumPy {np.__version__}, {platform.machine()}")
     build()
     ok = True
     for program, numpy_program in numpy_programs.PROGRAMS.items():
@@ -57,7 +57,7 @@ def main():
                 ok = False
                 got = lean[bad] if bad < len(lean) else "nothing"
                 exp = expected[bad] if bad < len(expected) else "nothing"
-                print(f"{program}, seed {seed}: draw {bad} differs, Lean {got}, numpy {exp}")
+                print(f"{program}, seed {seed}: draw {bad} differs, Lean {got}, NumPy {exp}")
     sys.exit(0 if ok else 1)
 
 

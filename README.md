@@ -1,13 +1,13 @@
-# Sampler
+# Variates
 
-Random sampling in Lean 4 that draws exactly what [Numpy](https://numpy.org/) draws. Sampler implements numpy's `PCG64`
-generator, its `SeedSequence` seeding and the samplers of [`numpy.random.Generator`](https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator), so that a
-program seeded with `n` produces the same values as [`numpy.random.default_rng(n)`](https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.default_rng), bit for bit.
-It depends only on core Lean and Batteries.
+A Lean 4 library for sampling from probability distributions. It reproduces the samplers of [NumPy](https://numpy.org/) on the same generator, from the
+[PCG64](https://github.com/LeanMachineLearning/PCG64) package, so that its distributions are as correct as NumPy's: a program seeded with `n`
+draws, bit for bit, what its NumPy version draws from [`numpy.random.default_rng(n)`](https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.default_rng).
 
-Sampler follows numpy 2.5.5. Other versions of numpy may draw differently. It also needs a numpy build that fuses `a * b + c` as C's `fma` does, such as the macOS arm64 builds, on which the CI runs. Builds for x86-64, or compiled with `gcc`, may not fuse it and then draw differently.
+Variates follows NumPy 2.5.5, built with `a * b + c` fused as C's `fma` does, as on macOS arm64,
+where the CI runs. Other versions or builds may draw differently.
 
-Available samplers:
+Available distributions:
 - `random`
 - `uniformInt` / `uniformBoundedInt`
 - `uniformNat` / `uniformBoundedNat`
@@ -23,24 +23,24 @@ Add to your `lakefile.toml`:
 
 ```toml
 [[require]]
-name = "Sampler"
-git = "https://github.com/LeanMachineLearning/Sampler"
+name = "Variates"
+git = "https://github.com/LeanMachineLearning/Variates"
 rev = "main"
 ```
 
-Sampler uses the toolchain `leanprover/lean4:v4.37.0-rc1`.
+Variates uses the toolchain `leanprover/lean4:v4.37.0-rc1`.
 
 ## Example
 
-A sampling program has type `RandPCG m α`. Run it with a seed with `RandPCG.runWith`, or with the
-global generator, seeded from the system, with `IO.runRandPCG`.
+A sampling program has type `VariatesT m α`. Run it with a seed with `VariatesT.runWith`, or with
+the global generator, seeded from the system, with `IO.runVariates`.
 
 ```lean
-import Sampler
+import Variates
 
-open Sampler
+open Variates
 
-def prog : RandPCG IO (List Float × Nat × Int) := do
+def prog : VariatesT IO (List Float × Nat × Int) := do
   let xs := [← normal 0 1, ← normal 0 1, ← normal 0 1]
   let k ← binomial 10 0.3
   let i ← uniformInt 6
@@ -50,26 +50,24 @@ def main : IO Unit := do
   -- ([0.304717, -1.039984, 0.750451], (4, 1))
   IO.println (← prog.runWith 42)
   -- a different draw at each run
-  IO.println (← IO.runRandPCG (exponential 2))
+  IO.println (← IO.runVariates (exponential 2))
 ```
 
-The first line prints what this numpy program draws:
+The first line prints what its NumPy version draws:
 
 ```python
 rng = numpy.random.default_rng(42)
 [rng.normal(0, 1) for _ in range(3)], rng.binomial(10, 0.3), rng.integers(6)
 ```
 
-## Checks against numpy
+## Checks
 
-The scripts need numpy 2.5.5.
+The scripts need NumPy 2.5.5.
 
 ```bash
-python3 scripts/check_numpy.py   # same draws as numpy on three programs
-python3 scripts/bench_numpy.py   # running time against numpy
+python3 scripts/check_numpy.py   # same draws as NumPy on three programs
+python3 scripts/bench_numpy.py   # running time against NumPy
 ```
 
-## Statistical tests
-
-`lake test` also runs goodness-of-fit tests that do not rely on numpy: `uniform` must pass the
+`lake test` also runs goodness-of-fit tests that do not rely on NumPy: `uniform` must pass the
 Anderson–Darling test at level 1% on 100000 draws.

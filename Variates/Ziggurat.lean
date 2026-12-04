@@ -8,10 +8,10 @@ module
 /-!
 # The ziggurat tables
 
-This file holds the double-precision tables that numpy's `random_standard_normal` and
+This file holds the double-precision tables that NumPy's `random_standard_normal` and
 `random_standard_exponential` read, copied verbatim from
-`numpy/random/src/distributions/ziggurat_constants.h` in numpy 2.5.5. Lean parses each of these
-literals to the same `Float` the C compiler produces, so the tables are the same numbers numpy
+`numpy/random/src/distributions/ziggurat_constants.h` in NumPy 2.5.5. Lean parses each of these
+literals to the same `Float` the C compiler produces, so the tables are the same numbers NumPy
 uses.
 
 A ziggurat covers the density by 256 horizontal strips of equal area. `w` scales a drawn integer to
@@ -25,7 +25,7 @@ The single-precision tables are not copied: no sampler here needs them yet.
 
 @[expose] public section
 
-namespace Sampler.Ziggurat
+namespace Variates.Ziggurat
 
 /-- The abscissa of the normal's base strip, beyond which its tail is sampled separately. -/
 def norR : Float := 3.6541528853610087963519472518
@@ -529,4 +529,4 @@ def fe : Array Float := #[
   2.145967743718906265e-03, 1.536299780301572356e-03, 9.672692823271745359e-04,
   4.541343538414967652e-04]
 
-end Sampler.Ziggurat
+end Variates.Ziggurat

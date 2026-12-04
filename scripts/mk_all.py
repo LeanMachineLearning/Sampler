@@ -1,5 +1,5 @@
-"""Write the root files `Sampler.lean` and `SamplerTests.lean`, which import every file of their
-library. `Sampler` is made of modules, `SamplerTests` of plain files.
+"""Write the root files `Variates.lean` and `VariatesTests.lean`, which import every file of their
+library. `Variates` is made of modules, `VariatesTests` of plain files.
 
 Usage: python3 scripts/mk_all.py [--check]
 
@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MODULE_HEADER = "module  -- shake: keep-all --deprecated_module: ignore\n\n"
 # Each library, with whether its files are modules.
-LIBRARIES = {"Sampler": True, "SamplerTests": False}
+LIBRARIES = {"Variates": True, "VariatesTests": False}
 
 
 def root_file(lib, modules):

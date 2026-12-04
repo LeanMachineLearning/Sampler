@@ -1,4 +1,4 @@
-"""The programs of `NumpyPrograms.lean`, written with numpy.
+"""The programs of `NumpyPrograms.lean`, written with NumPy.
 
 Each program of `PROGRAMS` takes a `numpy.random.Generator` and a number of rounds, and returns the
 lines that its Lean counterpart prints.

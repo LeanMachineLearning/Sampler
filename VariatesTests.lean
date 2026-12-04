@@ -1,0 +1,2 @@
+import VariatesTests.Numpy
+import VariatesTests.Statistics

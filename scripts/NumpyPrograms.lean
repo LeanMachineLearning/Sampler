@@ -5,31 +5,31 @@ Authors: Gaëtan Serré
 -/
 module
 
-import Sampler
+import Variates
 
 /-!
-# Programs compared with numpy
+# Programs compared with NumPy
 
 `lake exe numpy-programs <program> <seed> <n>` runs a program with a generator seeded with `seed`.
-`scripts/numpy_programs.py` holds the same programs written with numpy.
+`scripts/numpy_programs.py` holds the same programs written with NumPy.
 
 * `integers`, `floats` and `binomials` print each draw on its own line, the floats as their bits.
-  `scripts/check_numpy.py` compares them with numpy's.
+  `scripts/check_numpy.py` compares them with NumPy's.
 * `reference` prints the bits of its result and its running time in nanoseconds.
-  `scripts/bench_numpy.py` compares that time with numpy's.
+  `scripts/bench_numpy.py` compares that time with NumPy's.
 -/
 
-open Sampler
+open Variates
 
 /-- `n` rounds of `uniformInt 1000`, `uniformBoundedInt (-5) 5 true` and `uniformInt (2 ^ 40)`. -/
-def integers (n : Nat) : RandPCG IO Unit := do
+def integers (n : Nat) : VariatesT IO Unit := do
   for _ in [:n] do
     IO.println (← uniformInt 1000)
     IO.println (← uniformBoundedInt (-5) 5 true)
     IO.println (← uniformInt (2 ^ 40))
 
 /-- `n` rounds of `random`, `uniform (-3) 7`, `normal 1 2` and `exponential 0.5`. -/
-def floats (n : Nat) : RandPCG IO Unit := do
+def floats (n : Nat) : VariatesT IO Unit := do
   for _ in [:n] do
     IO.println (← random).toBits
     IO.println (← uniform (-3) 7).toBits
@@ -37,14 +37,14 @@ def floats (n : Nat) : RandPCG IO Unit := do
     IO.println (← exponential 0.5).toBits
 
 /-- `n` rounds of `binomial k p` on five pairs `(k, p)`. -/
-def binomials (n : Nat) : RandPCG IO Unit := do
+def binomials (n : Nat) : VariatesT IO Unit := do
   for _ in [:n] do
     for (k, p) in [(10, 0.3), (10, 0.7), (1000, 0.3), (1000, 0.7), (1, 0.5)] do
       IO.println (← binomial k p)
 
 /-- The sum over `n` steps of `k * x + e * u`, with `k`, `x`, `e` and `u` drawn from
 `binomial 20 0.3`, `standardNormal`, `exponential 2` and `uniform 0 1`. -/
-def reference (n : Nat) : RandPCG IO Float := do
+def reference (n : Nat) : VariatesT IO Float := do
   let mut acc := 0.0
   for _ in [:n] do
     let k := (← binomial 20 0.3).toFloat

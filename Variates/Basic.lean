@@ -34,7 +34,7 @@ instance : Inhabited PCG64 where
 /-- A monad transformer to generate random objects using a `PCG64` generator. `VariatesT m α` should
 be thought of as a random value in `m α`. The state is `ULift PCG64` rather than `PCG64`, so that
 `m` may live in any universe. -/
-abbrev VariatesT : (Type u → Type v) → Type u → Type (max u v) := StateT (ULift PCG64)
+abbrev VariatesT : (Type u → Type v) → Type u → Type (max u v) := StateT (ULift.{u} PCG64)
 
 /-- Execute `VariatesT m α` using a generator seeded with `seed` as RNG. `m` lives in `Type`, as for
 `IO.runVariates`. -/

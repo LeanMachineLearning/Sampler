@@ -32,3 +32,8 @@ name = "VariatesTests"
 name = "numpy-programs"
 srcDir = "scripts"
 root = "NumpyPrograms"
+
+[[lean_exe]]
+name = "histogram"
+srcDir = "scripts"
+root = "Histogram"

@@ -5,7 +5,7 @@
    "type": "git",
    "subDir": null,
    "scope": "",
-   "rev": "73266bb879b738257648bf30a0dae0abdf3434b3",
+   "rev": "53c4d0226a3a24915462dbe465e7c6d5dced92b1",
    "name": "pcg64",
    "manifestFile": "lake-manifest.json",
    "inputRev": "main",
